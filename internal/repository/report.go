@@ -21,8 +21,7 @@ func (p *Postgres) ComplianceReport(ctx context.Context, planID string, now time
 	if err != nil {
 		return domain.ComplianceReport{}, err
 	}
-	scope := domain.ReportScope{PlanID: planID}
-	expiring, err := p.ExpiringSamplesForPlan(ctx, scope.ExpirationPlanID(), now.Add(48*time.Hour), 100)
+	expiring, err := p.ExpiringSamplesForPlan(ctx, planID, now.Add(48*time.Hour), 100)
 	if err != nil {
 		return domain.ComplianceReport{}, err
 	}
